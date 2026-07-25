@@ -45,8 +45,8 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
       <div className={`relative z-10 flex flex-col items-center justify-center transition-all duration-1000 delay-300 ${
         mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`}>
-        <h2 className="font-serif text-3xl sm:text-4xl text-white/90 mb-2 tracking-widest uppercase drop-shadow-xl font-light">
-          A Special Day
+        <h2 className="font-serif text-3xl sm:text-4xl text-white/90 mb-2 tracking-widest uppercase drop-shadow-xl font-light text-center px-4">
+          Happy Birthday,<br/>Cianna
         </h2>
         <div className="h-px w-24 bg-white/30 my-4" />
         
