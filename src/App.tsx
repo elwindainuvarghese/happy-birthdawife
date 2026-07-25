@@ -3,11 +3,13 @@ import { Sparkles, Heart, Music, Mail } from 'lucide-react';
 import BoomerangVideoBg from './BoomerangVideoBg';
 import LetterOverlay from './LetterOverlay';
 import MemoriesOverlay from './MemoriesOverlay';
+import WelcomeScreen from './WelcomeScreen';
 const BG_VIDEO =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_131941_d136af49-e243-493a-be14-6ff3f24e09e6.mp4';
 
 export default function App() {
   const [mounted, setMounted] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
   const [isLetterOpen, setIsLetterOpen] = useState(false);
   const [isMemoriesOpen, setIsMemoriesOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -17,21 +19,16 @@ export default function App() {
   useEffect(() => {
     // Trigger animations after mount to kick off CSS transitions
     const timer = setTimeout(() => setMounted(true), 100);
-    
-    const handleFirstInteraction = () => {
-      if (!hasInteracted.current && audioRef.current) {
-        hasInteracted.current = true;
-        audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-      }
-    };
-    
-    document.addEventListener('click', handleFirstInteraction, { once: true });
-    
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener('click', handleFirstInteraction);
-    };
+    return () => clearTimeout(timer);
   }, []);
+
+  const handleEnter = () => {
+    setHasEntered(true);
+    hasInteracted.current = true;
+    if (audioRef.current) {
+      audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  };
 
   const toggleAudio = (e: React.MouseEvent) => {
     e.stopPropagation(); // Prevent triggering the document interaction if it hasn't fired yet
@@ -132,6 +129,8 @@ export default function App() {
       
       <MemoriesOverlay isOpen={isMemoriesOpen} onClose={() => setIsMemoriesOpen(false)} />
       <LetterOverlay isOpen={isLetterOpen} onClose={() => setIsLetterOpen(false)} />
+
+      {!hasEntered && <WelcomeScreen onEnter={handleEnter} />}
     </section>
   );
 }
