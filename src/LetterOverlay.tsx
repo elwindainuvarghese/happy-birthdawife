@@ -37,12 +37,12 @@ export default function LetterOverlay({ isOpen, onClose }: LetterOverlayProps) {
       >
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors duration-300"
+          className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors duration-300 z-20"
         >
           <X className="w-6 h-6" strokeWidth={1.5} />
         </button>
 
-        <div className="flex flex-col gap-8 text-white/90 font-serif leading-relaxed text-base sm:text-lg md:text-xl font-light tracking-wide">
+        <div className="flex flex-col gap-8 text-white/90 font-serif leading-relaxed text-base sm:text-lg md:text-xl font-light tracking-wide relative z-10">
           <p className="transition-all duration-1000 ease-out" style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', transitionDelay: '300ms' }}>
             Cianna,
           </p>
@@ -84,6 +84,18 @@ export default function LetterOverlay({ isOpen, onClose }: LetterOverlayProps) {
             <p className="text-white/70 italic text-sm sm:text-base">— Gwan Siki</p>
           </div>
         </div>
+
+        {/* Decorative Sunflower Sticker Cutout */}
+        <img 
+          src="/assets/sunflower-cutout.png" 
+          alt="Sunflower doodle cutout"
+          className="fixed -bottom-4 -right-4 md:-bottom-12 md:-right-12 w-48 sm:w-64 lg:w-80 opacity-90 drop-shadow-[0_15px_25px_rgba(0,0,0,0.6)] rotate-[15deg] transition-all duration-[2000ms] ease-out pointer-events-none z-0 mix-blend-screen"
+          style={{ 
+            opacity: show ? 0.95 : 0, 
+            transform: show ? 'scale(1) rotate(15deg) translateY(0)' : 'scale(0.8) rotate(0deg) translateY(40px)', 
+            transitionDelay: '1000ms' 
+          }}
+        />
       </div>
     </div>
   );

@@ -85,10 +85,22 @@ export default function MemoriesOverlay({ isOpen, onClose }: MemoriesOverlayProp
             </div>
           </div>
 
-          <div className="mt-4 text-right transition-all duration-1000 ease-out" style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', transitionDelay: '1500ms' }}>
+          <div className="mt-4 text-right transition-all duration-1000 ease-out relative z-10" style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', transitionDelay: '1500ms' }}>
             <p className="text-white/70 italic text-sm sm:text-base">— Gwan Sik</p>
           </div>
         </div>
+
+        {/* Decorative Tulip Sticker Cutout */}
+        <img 
+          src="/assets/tulip-cutout.png" 
+          alt="Tulip doodle cutout"
+          className="fixed -bottom-4 -left-4 md:-bottom-8 md:-left-8 w-48 sm:w-60 lg:w-72 opacity-90 drop-shadow-[0_15px_25px_rgba(0,0,0,0.6)] -rotate-[10deg] transition-all duration-[2000ms] ease-out pointer-events-none z-0 mix-blend-screen"
+          style={{ 
+            opacity: show ? 0.95 : 0, 
+            transform: show ? 'scale(1) rotate(-10deg) translateY(0)' : 'scale(0.8) rotate(-5deg) translateY(40px)', 
+            transitionDelay: '1000ms' 
+          }}
+        />
       </div>
     </div>
   );
