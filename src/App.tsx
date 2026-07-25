@@ -2,12 +2,14 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Sparkles, Heart, Music, Mail } from 'lucide-react';
 import BoomerangVideoBg from './BoomerangVideoBg';
 import LetterOverlay from './LetterOverlay';
+import MemoriesOverlay from './MemoriesOverlay';
 const BG_VIDEO =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_131941_d136af49-e243-493a-be14-6ff3f24e09e6.mp4';
 
 export default function App() {
   const [mounted, setMounted] = useState(false);
   const [isLetterOpen, setIsLetterOpen] = useState(false);
+  const [isMemoriesOpen, setIsMemoriesOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const hasInteracted = useRef(false);
@@ -106,7 +108,7 @@ export default function App() {
             mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <div className="flex flex-col items-center justify-center w-40 h-48 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 text-white hover:bg-white/20 transition-all duration-500 cursor-pointer group shadow-2xl hover:shadow-[0_15px_30px_rgba(255,255,255,0.1)] hover:-translate-y-1">
+          <div onClick={() => setIsMemoriesOpen(true)} className="flex flex-col items-center justify-center w-40 h-48 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 text-white hover:bg-white/20 transition-all duration-500 cursor-pointer group shadow-2xl hover:shadow-[0_15px_30px_rgba(255,255,255,0.1)] hover:-translate-y-1">
             <Heart className="w-6 h-6 text-white/70 group-hover:text-white transition-colors mb-4" strokeWidth={1} />
             <span className="text-[10px] uppercase tracking-[0.2em] font-medium group-hover:drop-shadow-md">Memories</span>
           </div>
@@ -128,6 +130,7 @@ export default function App() {
       {/* Background Audio */}
       <audio ref={audioRef} src="/audio/perfect.mp3" loop />
       
+      <MemoriesOverlay isOpen={isMemoriesOpen} onClose={() => setIsMemoriesOpen(false)} />
       <LetterOverlay isOpen={isLetterOpen} onClose={() => setIsLetterOpen(false)} />
     </section>
   );
