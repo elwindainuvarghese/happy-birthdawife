@@ -43,6 +43,15 @@ export default function LetterOverlay({ isOpen, onClose }: LetterOverlayProps) {
         </button>
 
         <div className="flex flex-col gap-8 text-white/90 font-serif leading-relaxed text-base sm:text-lg md:text-xl font-light tracking-wide relative z-10">
+          
+          <div className="flex justify-center mb-2 transition-all duration-1000 ease-out" style={{ opacity: show ? 1 : 0, transform: show ? 'scale(1) rotate(5deg)' : 'scale(0.8) rotate(-5deg)', transitionDelay: '200ms' }}>
+             <img 
+              src="/assets/envelope-cutout.png" 
+              alt="Envelope doodle cutout"
+              className="w-24 sm:w-32 lg:w-40 opacity-90 drop-shadow-xl mix-blend-screen pointer-events-none"
+            />
+          </div>
+
           <p className="transition-all duration-1000 ease-out" style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', transitionDelay: '300ms' }}>
             Cianna,
           </p>
@@ -80,22 +89,15 @@ export default function LetterOverlay({ isOpen, onClose }: LetterOverlayProps) {
             Happy birthday, Cianna. I'm so glad you're here.
           </p>
 
-          <div className="mt-8 text-right transition-all duration-1000 ease-out" style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', transitionDelay: '2100ms' }}>
-            <p className="text-white/70 italic text-sm sm:text-base">— Gwan Siki</p>
+          <div className="flex justify-between items-end mt-8 transition-all duration-1000 ease-out" style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', transitionDelay: '2100ms' }}>
+            <img 
+              src="/assets/sunflower-cutout.png" 
+              alt="Sunflower doodle cutout"
+              className="w-28 sm:w-40 lg:w-56 opacity-90 drop-shadow-2xl -rotate-[10deg] mix-blend-screen pointer-events-none"
+            />
+            <p className="text-white/70 italic text-sm sm:text-base">— Gwan Sik</p>
           </div>
         </div>
-
-        {/* Decorative Sunflower Sticker Cutout */}
-        <img 
-          src="/assets/sunflower-cutout.png" 
-          alt="Sunflower doodle cutout"
-          className="fixed -bottom-4 -right-4 md:-bottom-12 md:-right-12 w-48 sm:w-64 lg:w-80 opacity-90 drop-shadow-[0_15px_25px_rgba(0,0,0,0.6)] rotate-[15deg] transition-all duration-[2000ms] ease-out pointer-events-none z-0 mix-blend-screen"
-          style={{ 
-            opacity: show ? 0.95 : 0, 
-            transform: show ? 'scale(1) rotate(15deg) translateY(0)' : 'scale(0.8) rotate(0deg) translateY(40px)', 
-            transitionDelay: '1000ms' 
-          }}
-        />
       </div>
     </div>
   );
